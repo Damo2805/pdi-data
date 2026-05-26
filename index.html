@@ -1,0 +1,1276 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000; min-height: 16.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;PDI Proforma — Palliative Care Patient Registry&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">&lt;link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>:root {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--teal: #0d9488; --teal-light: #e6faf8; --teal-dark: #0f766e;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--navy: #1e3a5f; --navy-mid: #2d5282; --navy-light: #ebf4ff;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--slate: #475569; --slate-light: #f1f5f9; --slate-lighter: #f8fafc;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--red: #dc2626; --red-light: #fef2f2;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--amber: #d97706; --amber-light: #fffbeb;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--green: #059669; --green-light: #ecfdf5;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--border: #e2e8f0; --border-dark: #cbd5e1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--text: #1e293b; --text-muted: #64748b;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--white: #ffffff; --shadow: 0 1px 3px rgba(0,0,0,0.08);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--radius: 8px; --radius-lg: 12px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--font: 'Segoe UI', system-ui, -apple-system, sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>body { font-family: var(--font); color: var(--text); background: var(--slate-lighter); font-size: 14px; line-height: 1.5; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#app { min-height: 100vh; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.screen { display: none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.screen.active { display: flex; flex-direction: column; min-height: 100vh; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.app-header { background: var(--navy); color: white; padding: 0 20px; display: flex; align-items: center; gap: 12px; height: 56px; flex-shrink: 0; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.app-header .logo { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.app-header .logo i { color: #5eead4; font-size: 20px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.app-header .tagline { font-size: 11px; color: #94a3b8; margin-left: auto; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.user-badge { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; background: rgba(255,255,255,0.1); padding: 5px 10px; border-radius: 20px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.user-badge i { font-size: 14px; color: #5eead4; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-logout { background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 12px; padding: 3px 8px; border-radius: 4px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-logout:hover { color: white; background: rgba(255,255,255,0.1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.content-area { flex: 1; overflow-y: auto; padding: 20px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.card-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.card-header h2 { font-size: 15px; font-weight: 600; color: var(--navy); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.card-header .badge { font-size: 10px; background: var(--teal-light); color: var(--teal-dark); padding: 2px 8px; border-radius: 12px; font-weight: 600; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.card-body { padding: 20px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius); border: none; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.15s; text-decoration: none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-primary { background: var(--teal); color: white; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-primary:hover { background: var(--teal-dark); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-secondary { background: var(--slate-light); color: var(--slate); border: 1px solid var(--border); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-secondary:hover { background: var(--border); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-danger { background: var(--red-light); color: var(--red); border: 1px solid #fecaca; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-navy { background: var(--navy); color: white; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-navy:hover { background: var(--navy-mid); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-sm { padding: 5px 10px; font-size: 12px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn-full { width: 100%; justify-content: center; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.btn:disabled { opacity: 0.5; cursor: not-allowed; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.form-group { display: flex; flex-direction: column; gap: 4px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.form-group.full { grid-column: 1 / -1; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>label { font-size: 12px; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 0.4px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>label .req { color: var(--red); margin-left: 2px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border-dark); border-radius: var(--radius); font-size: 13px; color: var(--text); background: var(--white); font-family: var(--font); transition: border-color 0.15s; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 2px rgba(13,148,136,0.12); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>input.error, select.error { border-color: var(--red); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.err-msg { font-size: 11px; color: var(--red); margin-top: 2px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>textarea { resize: vertical; min-height: 70px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.section-title { font-size: 11px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 12px; display: flex; align-items: center; gap: 8px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* Place of Admin */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.radio-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.radio-option input[type="radio"] { display: none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.radio-option label { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1.5px solid var(--border-dark); border-radius: var(--radius); cursor: pointer; font-size: 12px; font-weight: 600; color: var(--slate); text-transform: uppercase; letter-spacing: 0.5px; background: white; transition: all 0.15s; white-space: nowrap; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.radio-option label:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.radio-option.op input:checked + label { background: var(--navy); color: white; border-color: var(--navy); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.radio-option.ip input:checked + label { background: #7c3aed; color: white; border-color: #7c3aed; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.radio-option.hv input:checked + label { background: var(--green); color: white; border-color: var(--green); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.radio-option.hospice input:checked + label { background: var(--amber); color: white; border-color: var(--amber); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.radio-option label i { font-size: 15px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.admin-note { font-size: 11px; color: var(--text-muted); margin-top: 6px; display: flex; align-items: center; gap: 4px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* LOGIN */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#login-screen { background: linear-gradient(135deg, #1e3a5f 0%, #0d5f5f 100%); align-items: center; justify-content: center; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.login-box { background: white; border-radius: 16px; padding: 36px; width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.login-logo { text-align: center; margin-bottom: 24px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.login-logo i { font-size: 40px; color: var(--teal); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.login-logo h1 { font-size: 22px; font-weight: 700; color: var(--navy); margin-top: 8px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.login-logo p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.login-form { display: flex; flex-direction: column; gap: 14px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.login-tabs { display: flex; gap: 2px; background: var(--slate-light); border-radius: var(--radius); padding: 3px; margin-bottom: 8px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.tab-btn { flex: 1; padding: 8px; border: none; background: none; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text-muted); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.tab-btn.active { background: white; color: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.change-pass-link { font-size: 12px; color: var(--teal); cursor: pointer; text-align: right; text-decoration: underline; display: inline-flex; align-items: center; gap: 4px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* FORM */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#form-screen { background: var(--slate-lighter); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.form-intro { background: var(--teal); color: white; padding: 16px 20px; display: flex; align-items: center; gap: 12px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.form-intro i { font-size: 28px; opacity: 0.8; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.form-intro h2 { font-size: 16px; font-weight: 600; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.form-intro p { font-size: 12px; opacity: 0.85; margin-top: 2px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.success-msg { background: var(--green-light); border: 1px solid #a7f3d0; border-radius: var(--radius-lg); padding: 30px; text-align: center; margin: 24px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.success-msg i { font-size: 48px; color: var(--green); margin-bottom: 10px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.success-msg h3 { color: var(--green); font-size: 18px; margin-bottom: 6px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.success-msg p { color: var(--text-muted); font-size: 13px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.entry-id { font-family: monospace; font-size: 20px; font-weight: 700; color: var(--navy); background: var(--navy-light); padding: 8px 20px; border-radius: 6px; margin: 12px 0; display: inline-block; letter-spacing: 1px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.uhid-warning { background: #fff7ed; border: 1px solid #fed7aa; border-radius: var(--radius); padding: 10px 14px; font-size: 13px; color: #c2410c; display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* ADMIN NAV */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.admin-nav { background: white; border-bottom: 1px solid var(--border); padding: 0 20px; display: flex; gap: 0; overflow-x: auto; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.nav-btn { padding: 13px 16px; border: none; background: none; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text-muted); border-bottom: 2px solid transparent; display: flex; align-items: center; gap: 6px; transition: all 0.15s; white-space: nowrap; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.nav-btn:hover { color: var(--navy); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.nav-btn.active { color: var(--teal); border-bottom-color: var(--teal); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.nav-btn .count { background: var(--teal); color: white; font-size: 10px; padding: 1px 6px; border-radius: 10px; font-weight: 600; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* DASHBOARD */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.stat-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.stat-card .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.stat-card .value { font-size: 28px; font-weight: 700; color: var(--navy); line-height: 1; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.stat-card .sub { font-size: 11px; color: var(--text-muted); margin-top: 5px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.stat-card.teal { border-left: 3px solid var(--teal); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.stat-card.amber { border-left: 3px solid var(--amber); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.stat-card.navy { border-left: 3px solid var(--navy); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.stat-card.green { border-left: 3px solid var(--green); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* TABLE */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.search-box { flex: 1; min-width: 180px; position: relative; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.search-box i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 16px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.search-box input { padding-left: 34px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.filter-select { padding: 8px 10px; border: 1px solid var(--border-dark); border-radius: var(--radius); font-size: 13px; color: var(--text); background: white; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>table { width: 100%; border-collapse: collapse; font-size: 13px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>th { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 12px; border-bottom: 2px solid var(--border); text-align: left; white-space: nowrap; background: var(--slate-lighter); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>tr:hover td { background: var(--slate-lighter); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.patient-name { font-weight: 600; color: var(--navy); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.uhid-badge { font-family: monospace; font-size: 11px; background: var(--navy-light); color: var(--navy-mid); padding: 2px 6px; border-radius: 4px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.status-badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.status-new { background: var(--teal-light); color: var(--teal-dark); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.status-reviewed { background: var(--green-light); color: var(--green); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.poa-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 700; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.poa-OP { background: #dbeafe; color: #1e40af; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.poa-IP { background: #ede9fe; color: #6d28d9; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.poa-HV { background: var(--green-light); color: var(--green); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.poa-Hospice { background: var(--amber-light); color: var(--amber); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.no-records { text-align: center; padding: 50px; color: var(--text-muted); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.no-records i { font-size: 48px; opacity: 0.25; margin-bottom: 10px; display: block; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* MODAL */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.modal { background: white; border-radius: var(--radius-lg); width: 740px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.3); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.modal-header { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; background: var(--slate-lighter); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.modal-header h3 { font-size: 16px; font-weight: 600; color: var(--navy); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.modal-body { overflow-y: auto; padding: 22px; flex: 1; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.modal-footer { padding: 13px 22px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; flex-shrink: 0; background: var(--slate-lighter); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.close-btn { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 22px; padding: 2px; border-radius: 4px; line-height: 1; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.close-btn:hover { color: var(--text); background: var(--slate-light); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.detail-item .dl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.detail-item .dv { font-size: 13px; color: var(--text); font-weight: 500; margin-top: 3px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* CHANGE PASSWORD MODAL */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.cp-modal { background: white; border-radius: var(--radius-lg); width: 420px; padding: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.cp-modal h3 { font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* AUDIT */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.audit-item { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 12px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.audit-item:last-child { border-bottom: none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.audit-icon { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.audit-icon.create { background: var(--green-light); color: var(--green); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.audit-icon.edit { background: var(--amber-light); color: var(--amber); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.audit-icon.view { background: var(--navy-light); color: var(--navy); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.audit-time { color: var(--text-muted); margin-top: 2px; font-size: 11px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* ALERTS */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.alert { padding: 10px 14px; border-radius: var(--radius); font-size: 13px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.alert-error { background: var(--red-light); color: var(--red); border: 1px solid #fecaca; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.alert-success { background: var(--green-light); color: var(--green); border: 1px solid #a7f3d0; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.6s linear infinite; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>@keyframes spin { to { transform: rotate(360deg); } }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.hidden { display: none !important; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.text-muted { color: var(--text-muted); font-size: 12px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* CREDENTIALS INFO BOX */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.cred-box { background: var(--navy-light); border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 12px 14px; font-size: 12px; color: var(--navy); margin-top: 4px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.cred-box table { font-size: 12px; color: var(--navy); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.cred-box td { padding: 2px 10px 2px 0; border: none; background: none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>.cred-box td:first-child { font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>@media (max-width: 768px) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.stats-grid { grid-template-columns: 1fr 1fr; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.form-grid { grid-template-columns: 1fr; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.detail-grid { grid-template-columns: 1fr; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.modal { width: 100%; max-height: 92vh; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.login-box { width: 95%; padding: 24px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.radio-group { gap: 6px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.radio-option label { padding: 6px 10px; font-size: 11px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>@media print {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.admin-nav, .btn, .toolbar { display: none; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="app"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- ══ LOGIN SCREEN ══ --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="login-screen" class="screen"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="login-box"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="login-logo"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;i class="ri-heart-pulse-line"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h1&gt;PDI Proforma&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p&gt;Palliative Care Patient Registry System&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="login-tabs"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="tab-btn active" onclick="switchLoginTab('admin')"&gt;Staff Login&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="tab-btn" onclick="switchLoginTab('public')"&gt;Patient Form&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Admin Tab --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="admin-tab" class="login-form"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="login-alert" class="alert alert-error hidden"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label&gt;Username&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;input type="text" id="login-user" placeholder="Enter your username" autocomplete="username"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label&gt;Password&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;input type="password" id="login-pass" placeholder="Enter your password" autocomplete="current-password"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-navy btn-full" onclick="doLogin()"&gt;&lt;i class="ri-lock-line"&gt;&lt;/i&gt;Sign In to Dashboard&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="text-align:right;margin-top:4px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="change-pass-link" onclick="showChangePassModal()"&gt;&lt;i class="ri-key-line"&gt;&lt;/i&gt; Change Password&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="cred-box"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:10px;font-weight:700;color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px"&gt;Default Credentials&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;table&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;Admin&lt;/td&gt;&lt;td&gt;&lt;b&gt;pdiAdmin&lt;/b&gt;&lt;/td&gt;&lt;td&gt;PDI@2024&lt;/td&gt;&lt;/tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;tr&gt;&lt;td&gt;Staff&lt;/td&gt;&lt;td&gt;&lt;b&gt;pdiStaff&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Staff@2024&lt;/td&gt;&lt;/tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/table&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Public Tab --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="public-tab" class="login-form hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p style="font-size:13px;color:var(--text-muted);text-align:center;line-height:1.7;margin-bottom:10px;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>Submit a new patient proforma as a public user.&lt;br&gt;You will not be able to view other patient records.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-primary btn-full" onclick="goPublicForm()"&gt;&lt;i class="ri-file-add-line"&gt;&lt;/i&gt;Open Patient Form&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- ══ CHANGE PASSWORD MODAL ══ --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="cp-modal" class="modal-overlay hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="cp-modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h3&gt;&lt;i class="ri-key-line" style="color:var(--teal)"&gt;&lt;/i&gt;Change Password&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="cp-alert" class="hidden" style="margin-bottom:12px"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="login-form"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Username&lt;/label&gt;&lt;input type="text" id="cp-user" placeholder="Enter username"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Current Password&lt;/label&gt;&lt;input type="password" id="cp-old" placeholder="Current password"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;New Password&lt;/label&gt;&lt;input type="password" id="cp-new" placeholder="Minimum 6 characters"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Confirm New Password&lt;/label&gt;&lt;input type="password" id="cp-confirm" placeholder="Re-enter new password"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="display:flex;gap:10px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-primary" style="flex:1;justify-content:center" onclick="doChangePass()"&gt;&lt;i class="ri-save-line"&gt;&lt;/i&gt;Update Password&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-secondary" onclick="closeChangePass()"&gt;Cancel&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- ══ PUBLIC FORM SCREEN ══ --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="form-screen" class="screen"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="app-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="logo"&gt;&lt;i class="ri-heart-pulse-line"&gt;&lt;/i&gt;PDI Proforma&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;span class="tagline"&gt;Palliative Care Patient Registry&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="btn-logout" onclick="showScreen('login-screen')"&gt;&lt;i class="ri-arrow-left-line"&gt;&lt;/i&gt; Back&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="form-intro"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;i class="ri-file-user-line"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h2&gt;New Patient Registration&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p&gt;All fields marked &lt;span style="color:#fde68a;font-weight:700"&gt;*&lt;/span&gt; are required. Each UHID can only be registered once. Data is stored securely.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="content-area"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Success State --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="form-success" class="hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="success-msg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div&gt;&lt;i class="ri-checkbox-circle-line"&gt;&lt;/i&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h3&gt;Submission Successful!&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p&gt;Patient entry has been recorded securely in the system.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="entry-id" id="success-entry-id"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;p class="text-muted" style="margin-top:8px"&gt;Please save this Entry ID for future reference.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-primary" style="margin-top:18px" onclick="resetPublicForm()"&gt;&lt;i class="ri-file-add-line"&gt;&lt;/i&gt;Submit Another Patient&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- Form Fields --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="form-fields"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- SECTION 1: Patient Information --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;i class="ri-user-3-line" style="color:var(--teal)"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2&gt;Patient Information&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="badge"&gt;Section 1 of 3&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-body"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div id="uhid-dup-warning" class="uhid-warning hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;i class="ri-error-warning-line" style="font-size:20px;flex-shrink:0"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span&gt;&lt;strong&gt;Duplicate UHID:&lt;/strong&gt; This UHID is already registered in the system. Each patient can only be entered once.&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="form-grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Full Name &lt;span class="req"&gt;*&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-name" placeholder="Patient's full name as per records"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="err-msg" id="e-name"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;UHID &lt;span class="req"&gt;*&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-uhid" placeholder="e.g. UHID-20240001" oninput="checkUhidDuplicate()"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="err-msg" id="e-uhid"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Age &lt;span class="req"&gt;*&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="f-age" min="0" max="120" placeholder="Age in years"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="err-msg" id="e-age"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Gender &lt;span class="req"&gt;*&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select id="f-gender"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option value=""&gt;Select gender&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Male&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Female&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Other&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Prefer not to say&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="err-msg" id="e-gender"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Marital Status&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select id="f-marital"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option value=""&gt;Select&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Married&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Unmarried&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Divorced&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Widowed&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Habitation&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select id="f-habitat"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option value=""&gt;Select&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Rural&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Urban&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Semi-Urban&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Education Status&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select id="f-edu"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option value=""&gt;Select&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Illiterate&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Primary&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Secondary&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Higher Secondary&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Graduate&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Post Graduate&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Employment Status&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select id="f-employ"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option value=""&gt;Select&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Employed&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Unemployed&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Homemaker&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Retired&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Student&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Monthly Income (₹)&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="f-income" placeholder="e.g. 15000"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Earning Person&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-earner" placeholder="Name of earning member"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Phone Number &lt;span class="req"&gt;*&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="tel" id="f-phone" placeholder="10-digit mobile number"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="err-msg" id="e-phone"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Address&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;textarea id="f-address" placeholder="Full residential address including city, state, PIN" rows="2"&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- SECTION 2: Place of Administration --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="card" style="margin-top:14px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;i class="ri-hospital-line" style="color:var(--teal)"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2&gt;Place of Administration&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="badge"&gt;Section 2 of 3&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-body"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;label&gt;Care Setting &lt;span class="req"&gt;*&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="radio-group" id="poa-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="radio-option op"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;input type="radio" name="poa" id="poa-op" value="OP"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;label for="poa-op"&gt;&lt;i class="ri-walk-line"&gt;&lt;/i&gt;OP &lt;span style="font-size:10px;opacity:0.75;font-weight:400;text-transform:none"&gt;(Out-Patient)&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="radio-option ip"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;input type="radio" name="poa" id="poa-ip" value="IP"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;label for="poa-ip"&gt;&lt;i class="ri-hotel-bed-line"&gt;&lt;/i&gt;IP &lt;span style="font-size:10px;opacity:0.75;font-weight:400;text-transform:none"&gt;(In-Patient)&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="radio-option hv"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;input type="radio" name="poa" id="poa-hv" value="HV"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;label for="poa-hv"&gt;&lt;i class="ri-home-heart-line"&gt;&lt;/i&gt;HV &lt;span style="font-size:10px;opacity:0.75;font-weight:400;text-transform:none"&gt;(Home Visit)&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="radio-option hospice"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;input type="radio" name="poa" id="poa-hospice" value="Hospice"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;label for="poa-hospice"&gt;&lt;i class="ri-hand-heart-line"&gt;&lt;/i&gt;Hospice&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span class="err-msg" id="e-poa"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="admin-note"&gt;&lt;i class="ri-information-line"&gt;&lt;/i&gt;Select the clinical setting where this patient is being assessed or administered.&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;!-- SECTION 3: Clinical Details --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="card" style="margin-top:14px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;i class="ri-stethoscope-line" style="color:var(--teal)"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2&gt;Clinical Details&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span class="badge"&gt;Section 3 of 3&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-body"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="form-grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Diagnosis &lt;span class="req"&gt;*&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-diagnosis" placeholder="Primary diagnosis (e.g. Lung Carcinoma, Ca Cervix)"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="err-msg" id="e-diagnosis"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Stage of Disease&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select id="f-stage"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option value=""&gt;Select stage&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Stage I&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Stage II&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Stage III&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Stage IV&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Terminal&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;Not Applicable&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Duration of Disease&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-duration" placeholder="e.g. 6 months / 2 years"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Primary Caregiver&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-caregiver" placeholder="Name and relation to patient"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Decision Maker&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-decision" placeholder="Name and relation to patient"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="section-title"&gt;Clinical Scoring&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="form-grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;AKPS – Functionality &lt;span class="req"&gt;*&lt;/span&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;select id="f-akps"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option value=""&gt;Select AKPS score&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;100 – Normal, no complaints&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;90 – Normal activity, minor signs&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;80 – Normal effort, some signs&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;70 – Cares for self, unable to work&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;60 – Requires assistance&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;50 – Requires considerable assistance&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;40 – Disabled, requires special care&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;30 – Severely disabled&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;20 – Very sick, hospitalization needed&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;option&gt;10 – Moribund&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span class="err-msg" id="e-akps"&gt;&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;NCCN Distress Score (0–10)&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="f-nccn" min="0" max="10" placeholder="Enter 0 to 10"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;ESAS Score&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-esas" placeholder="e.g. Pain:7, Fatigue:6, Nausea:3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;FS – Functional Scale (0–100)&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="number" id="f-fs" min="0" max="100" placeholder="Enter 0 to 100"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;PDI Scoring&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-pdi" placeholder="PDI score or notes"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="form-group full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label&gt;Clinical Notes&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;textarea id="f-notes" placeholder="Additional clinical observations, treatment history, medications, or any relevant notes..." rows="4"&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="display:flex;gap:10px;margin-top:18px;padding-bottom:40px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-primary" style="flex:1;justify-content:center;padding:13px;font-size:14px" id="submit-btn" onclick="submitPatientForm()"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span id="submit-text"&gt;&lt;i class="ri-save-line"&gt;&lt;/i&gt; Submit Patient Proforma&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;span id="submit-spinner" class="hidden"&gt;&lt;span class="spinner"&gt;&lt;/span&gt;&amp;nbsp; Submitting...&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button class="btn btn-secondary" style="padding:13px 18px" onclick="clearForm()"&gt;&lt;i class="ri-refresh-line"&gt;&lt;/i&gt; Clear&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- ══ ADMIN SCREEN ══ --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="admin-screen" class="screen"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="app-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="logo"&gt;&lt;i class="ri-heart-pulse-line"&gt;&lt;/i&gt;PDI Proforma — Admin&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="user-badge"&gt;&lt;i class="ri-shield-user-line"&gt;&lt;/i&gt;&lt;span id="admin-role-display"&gt;Admin&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="btn-logout" onclick="doLogout()"&gt;&lt;i class="ri-logout-box-line"&gt;&lt;/i&gt; Logout&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="admin-nav"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="nav-btn active" onclick="showAdminTab('dashboard')" id="nav-dashboard"&gt;&lt;i class="ri-dashboard-line"&gt;&lt;/i&gt;Dashboard&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="nav-btn" onclick="showAdminTab('records')" id="nav-records"&gt;&lt;i class="ri-file-list-2-line"&gt;&lt;/i&gt;Patient Records &lt;span class="count" id="records-count"&gt;0&lt;/span&gt;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button class="nav-btn" onclick="showAdminTab('audit')" id="nav-audit"&gt;&lt;i class="ri-history-line"&gt;&lt;/i&gt;Audit Log&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="content-area"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- DASHBOARD TAB --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="tab-dashboard"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="stats-grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="stat-card teal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="label"&gt;Total Patients&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="value" id="stat-total"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="sub"&gt;All registrations&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="stat-card navy"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="label"&gt;Today's Entries&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="value" id="stat-today"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="sub"&gt;Submitted today&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="stat-card amber"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="label"&gt;Avg. AKPS&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="value" id="stat-akps"&gt;–&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="sub"&gt;Functional score&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="stat-card green"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="label"&gt;Reviewed&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="value" id="stat-reviewed"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="sub"&gt;Marked reviewed&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card-header"&gt;&lt;i class="ri-pie-chart-line" style="color:var(--teal)"&gt;&lt;/i&gt;&lt;h2&gt;Gender Distribution&lt;/h2&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card-body" id="gender-chart"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card-header"&gt;&lt;i class="ri-hospital-line" style="color:var(--teal)"&gt;&lt;/i&gt;&lt;h2&gt;By Care Setting&lt;/h2&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="card-body" id="poa-chart"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="card" style="margin-top:14px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-header"&gt;&lt;i class="ri-time-line" style="color:var(--teal)"&gt;&lt;/i&gt;&lt;h2&gt;Recent Entries&lt;/h2&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div id="recent-list"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="card" style="margin-top:14px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-header"&gt;&lt;i class="ri-tools-line" style="color:var(--teal)"&gt;&lt;/i&gt;&lt;h2&gt;Quick Actions&lt;/h2&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-body" style="display:flex;gap:10px;flex-wrap:wrap"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-primary" onclick="goPublicForm()"&gt;&lt;i class="ri-file-add-line"&gt;&lt;/i&gt;Add New Patient&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-secondary" onclick="exportCSV()"&gt;&lt;i class="ri-file-excel-line"&gt;&lt;/i&gt;Export to CSV&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-secondary" onclick="showAdminTab('records')"&gt;&lt;i class="ri-search-line"&gt;&lt;/i&gt;Search Records&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-secondary" onclick="showAdminTab('audit')"&gt;&lt;i class="ri-history-line"&gt;&lt;/i&gt;View Audit Log&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button class="btn btn-secondary" onclick="showChangePassModal()"&gt;&lt;i class="ri-key-line"&gt;&lt;/i&gt;Change Password&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- RECORDS TAB --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="tab-records" class="hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-header"&gt;&lt;i class="ri-file-list-2-line" style="color:var(--teal)"&gt;&lt;/i&gt;&lt;h2&gt;Patient Records&lt;/h2&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-body"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="toolbar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="search-box"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="ri-search-line"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="search-input" placeholder="Search by patient name or UHID..." oninput="filterRecords()"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;select class="filter-select" id="filter-gender" onchange="filterRecords()"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;option value=""&gt;All Genders&lt;/option&gt;&lt;option&gt;Male&lt;/option&gt;&lt;option&gt;Female&lt;/option&gt;&lt;option&gt;Other&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;select class="filter-select" id="filter-poa" onchange="filterRecords()"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;option value=""&gt;All Settings&lt;/option&gt;&lt;option&gt;OP&lt;/option&gt;&lt;option&gt;IP&lt;/option&gt;&lt;option&gt;HV&lt;/option&gt;&lt;option&gt;Hospice&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;select class="filter-select" id="filter-stage" onchange="filterRecords()"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;option value=""&gt;All Stages&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;option&gt;Stage I&lt;/option&gt;&lt;option&gt;Stage II&lt;/option&gt;&lt;option&gt;Stage III&lt;/option&gt;&lt;option&gt;Stage IV&lt;/option&gt;&lt;option&gt;Terminal&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button class="btn btn-secondary btn-sm" onclick="exportCSV()"&gt;&lt;i class="ri-file-excel-line"&gt;&lt;/i&gt;Export CSV&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div style="overflow-x:auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;table&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;thead&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;th&gt;Entry ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;UHID&lt;/th&gt;&lt;th&gt;Age / Gender&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;th&gt;Setting&lt;/th&gt;&lt;th&gt;Diagnosis&lt;/th&gt;&lt;th&gt;Stage&lt;/th&gt;&lt;th&gt;AKPS&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;th&gt;Submitted&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Actions&lt;/th&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/thead&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;tbody id="records-tbody"&gt;&lt;/tbody&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/table&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div id="no-records" class="no-records hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;i class="ri-file-search-line"&gt;&lt;/i&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>No patient records found</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;!-- AUDIT TAB --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div id="tab-audit" class="hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-header"&gt;&lt;i class="ri-history-line" style="color:var(--teal)"&gt;&lt;/i&gt;&lt;h2&gt;Audit Log&lt;/h2&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="card-body" id="audit-log-body"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- ══ PATIENT DETAIL MODAL ══ --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="patient-modal" class="modal-overlay hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="modal"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="modal-header"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;h3 id="modal-patient-name"&gt;Patient Details&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="text-muted" id="modal-entry-id" style="margin-top:3px"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="close-btn" onclick="closeModal()"&gt;&lt;i class="ri-close-line"&gt;&lt;/i&gt;&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="modal-body" id="modal-body"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="modal-footer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-secondary btn-sm" onclick="markReviewed()"&gt;&lt;i class="ri-check-double-line"&gt;&lt;/i&gt;Mark Reviewed&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-primary btn-sm" onclick="printPatient()"&gt;&lt;i class="ri-printer-line"&gt;&lt;/i&gt;Print / PDF&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button class="btn btn-danger btn-sm" onclick="deleteRecord()"&gt;&lt;i class="ri-delete-bin-line"&gt;&lt;/i&gt;Delete&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">// ══════════════════════════════════════════</span></p>
+<p class="p1"><span class="s1">//<span class="Apple-converted-space">  </span>PDI PROFORMA SYSTEM — CORE LOGIC</span></p>
+<p class="p1"><span class="s1">//<span class="Apple-converted-space">  </span>Version 1.0 | Palliative Care Registry</span></p>
+<p class="p1"><span class="s1">// ══════════════════════════════════════════</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// DEFAULT CREDENTIALS — change via UI</span></p>
+<p class="p1"><span class="s1">let CREDENTIALS = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>pdiAdmin: { pass: 'PDI@2024', <span class="Apple-converted-space">  </span>role: 'Admin', name: 'PDI Admin' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>pdiStaff: { pass: 'Staff@2024', role: 'Staff', name: 'Clinical Staff' }</span></p>
+<p class="p1"><span class="s1">};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">let currentUser <span class="Apple-converted-space">  </span>= null;</span></p>
+<p class="p1"><span class="s1">let currentRecord = null;</span></p>
+<p class="p1"><span class="s1">let patients<span class="Apple-converted-space">      </span>= [];</span></p>
+<p class="p1"><span class="s1">let auditLog<span class="Apple-converted-space">      </span>= [];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const POA_COLORS = { OP:'#1e40af', IP:'#6d28d9', HV:'#059669', Hospice:'#d97706' };</span></p>
+<p class="p1"><span class="s1">const POA_LABELS = { OP:'Out-Patient (OP)', IP:'In-Patient (IP)', HV:'Home Visit (HV)', Hospice:'Hospice' };</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── SCREEN MANAGEMENT ──</span></p>
+<p class="p1"><span class="s1">function showScreen(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.screen').forEach(s =&gt; s.classList.remove('active'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById(id).classList.add('active');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function switchLoginTab(tab) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.tab-btn').forEach((b,i) =&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>b.classList.toggle('active', (tab==='admin'&amp;&amp;i===0)||(tab==='public'&amp;&amp;i===1))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('admin-tab').classList.toggle('hidden', tab!=='admin');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('public-tab').classList.toggle('hidden', tab!=='public');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── LOGIN / LOGOUT ──</span></p>
+<p class="p1"><span class="s1">function doLogin() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const u = document.getElementById('login-user').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const p = document.getElementById('login-pass').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const alertEl = document.getElementById('login-alert');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (CREDENTIALS[u] &amp;&amp; CREDENTIALS[u].pass === p) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>currentUser = { username:u, ...CREDENTIALS[u] };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('admin-role-display').textContent =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>currentUser.name + ' (' + currentUser.role + ')';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>showScreen('admin-screen');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>refreshDashboard();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.textContent = 'Invalid username or password. Please try again.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function doLogout() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>currentUser = null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('login-user').value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('login-pass').value = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>showScreen('login-screen');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function goPublicForm() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>showScreen('form-screen');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('form-success').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('form-fields').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── CHANGE PASSWORD ──</span></p>
+<p class="p1"><span class="s1">function showChangePassModal() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('cp-modal').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('cp-alert').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>['cp-user','cp-old','cp-new','cp-confirm'].forEach(id =&gt; document.getElementById(id).value = '');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">function closeChangePass() { document.getElementById('cp-modal').classList.add('hidden'); }</span></p>
+<p class="p1"><span class="s1">function doChangePass() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const u = document.getElementById('cp-user').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const oldP = document.getElementById('cp-old').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const newP = document.getElementById('cp-new').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const confirmP = document.getElementById('cp-confirm').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const alertEl = document.getElementById('cp-alert');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>alertEl.className = 'alert';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!CREDENTIALS[u] || CREDENTIALS[u].pass !== oldP) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.classList.add('alert-error');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.textContent = 'Username or current password is incorrect.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.classList.remove('hidden'); return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (newP.length &lt; 6) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.classList.add('alert-error');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.textContent = 'New password must be at least 6 characters.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.classList.remove('hidden'); return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (newP !== confirmP) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.classList.add('alert-error');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.textContent = 'New passwords do not match.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>alertEl.classList.remove('hidden'); return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>CREDENTIALS[u].pass = newP;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// SAVE CREDS TO LOCALSTORAGE</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>localStorage.setItem('pdi_creds', JSON.stringify(CREDENTIALS));</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>addAudit('edit', 'SYSTEM', u, 'Password changed for user: ' + u);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>alertEl.classList.add('alert-success');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>alertEl.textContent = 'Password updated successfully!';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>alertEl.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>setTimeout(closeChangePass, 1800);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── UHID DUPLICATE CHECK ──</span></p>
+<p class="p1"><span class="s1">function checkUhidDuplicate() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const val = document.getElementById('f-uhid').value.trim().toLowerCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const warn = document.getElementById('uhid-dup-warning');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const btn<span class="Apple-converted-space">  </span>= document.getElementById('submit-btn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!val) { warn.classList.add('hidden'); btn.disabled = false; return; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const isDup = patients.some(p =&gt; p.uhid.toLowerCase() === val);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (isDup) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>warn.classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('f-uhid').classList.add('error');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('e-uhid').textContent = 'This UHID is already registered.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>btn.disabled = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>warn.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('f-uhid').classList.remove('error');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('e-uhid').textContent = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>btn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function getSelectedPoa() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const sel = document.querySelector('input[name="poa"]:checked');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return sel ? sel.value : '';</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── FORM VALIDATION ──</span></p>
+<p class="p1"><span class="s1">function validateForm() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const required = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{ id:'f-name',<span class="Apple-converted-space">      </span>err:'e-name',<span class="Apple-converted-space">      </span>label:'Patient Name' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{ id:'f-uhid',<span class="Apple-converted-space">      </span>err:'e-uhid',<span class="Apple-converted-space">      </span>label:'UHID' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{ id:'f-age', <span class="Apple-converted-space">      </span>err:'e-age', <span class="Apple-converted-space">      </span>label:'Age' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{ id:'f-gender',<span class="Apple-converted-space">    </span>err:'e-gender',<span class="Apple-converted-space">    </span>label:'Gender' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{ id:'f-phone', <span class="Apple-converted-space">    </span>err:'e-phone', <span class="Apple-converted-space">    </span>label:'Phone Number' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{ id:'f-diagnosis', err:'e-diagnosis', label:'Diagnosis' },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{ id:'f-akps',<span class="Apple-converted-space">      </span>err:'e-akps',<span class="Apple-converted-space">      </span>label:'AKPS Score' }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>let valid = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>required.forEach(f =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const el = document.getElementById(f.id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const er = document.getElementById(f.err);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if (!el.value.trim()) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.classList.add('error'); er.textContent = f.label + ' is required'; valid = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el.classList.remove('error'); er.textContent = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!getSelectedPoa()) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('e-poa').textContent = 'Please select a care setting (OP / IP / HV / Hospice)';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>valid = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('e-poa').textContent = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const phone = document.getElementById('f-phone').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (phone &amp;&amp; !/^\d{10}$/.test(phone.replace(/\s/g,''))) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('f-phone').classList.add('error');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('e-phone').textContent = 'Enter a valid 10-digit phone number';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>valid = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const uhidVal = document.getElementById('f-uhid').value.trim().toLowerCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (uhidVal &amp;&amp; patients.some(p =&gt; p.uhid.toLowerCase() === uhidVal)) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('f-uhid').classList.add('error');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('e-uhid').textContent = 'This UHID is already registered.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('uhid-dup-warning').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>valid = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return valid;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function getVal(id) { return (document.getElementById(id)?.value || '').trim(); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── FORM SUBMIT ──</span></p>
+<p class="p1"><span class="s1">function submitPatientForm() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!validateForm()) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.querySelector('.error')?.scrollIntoView({ behavior:'smooth', block:'center' });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const btn = document.getElementById('submit-btn');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('submit-text').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('submit-spinner').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>btn.disabled = true;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>setTimeout(() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const id = 'PDI-' + String(patients.length + 1).padStart(6, '0');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const record = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>id,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>name:<span class="Apple-converted-space">      </span>getVal('f-name'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>uhid:<span class="Apple-converted-space">      </span>getVal('f-uhid'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>age: <span class="Apple-converted-space">      </span>parseInt(getVal('f-age')) || 0,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gender:<span class="Apple-converted-space">    </span>getVal('f-gender'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>phone: <span class="Apple-converted-space">    </span>getVal('f-phone'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>address: <span class="Apple-converted-space">  </span>getVal('f-address'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>habitat: <span class="Apple-converted-space">  </span>getVal('f-habitat'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>marital: <span class="Apple-converted-space">  </span>getVal('f-marital'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>edu: <span class="Apple-converted-space">      </span>getVal('f-edu'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>employ:<span class="Apple-converted-space">    </span>getVal('f-employ'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>income:<span class="Apple-converted-space">    </span>getVal('f-income'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>earner:<span class="Apple-converted-space">    </span>getVal('f-earner'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>poa: <span class="Apple-converted-space">      </span>getSelectedPoa(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>diagnosis: getVal('f-diagnosis'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>stage: <span class="Apple-converted-space">    </span>getVal('f-stage'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>duration:<span class="Apple-converted-space">  </span>getVal('f-duration'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>caregiver: getVal('f-caregiver'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>decision:<span class="Apple-converted-space">  </span>getVal('f-decision'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>akps:<span class="Apple-converted-space">      </span>getVal('f-akps'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>nccn:<span class="Apple-converted-space">      </span>getVal('f-nccn'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>esas:<span class="Apple-converted-space">      </span>getVal('f-esas'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>fs:<span class="Apple-converted-space">        </span>getVal('f-fs'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>pdi: <span class="Apple-converted-space">      </span>getVal('f-pdi'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>notes: <span class="Apple-converted-space">    </span>getVal('f-notes'),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>submitted: new Date().toISOString(),</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>status:<span class="Apple-converted-space">    </span>'new'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>patients.unshift(record);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// SAVE PATIENTS TO LOCALSTORAGE</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>localStorage.setItem('pdi_patients', JSON.stringify(patients));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>addAudit('create', id, 'public', 'Patient form submitted · UHID: ' + record.uhid + ' · Setting: ' + record.poa);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('submit-text').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('submit-spinner').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>btn.disabled = false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('form-fields').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('success-entry-id').textContent = id;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('form-success').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>window.scrollTo(0, 0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if (currentUser) refreshDashboard();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}, 1200);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function clearForm() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>['f-name','f-uhid','f-age','f-gender','f-phone','f-address','f-habitat','f-marital',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">   </span>'f-edu','f-employ','f-income','f-earner','f-diagnosis','f-stage','f-duration',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">   </span>'f-caregiver','f-decision','f-akps','f-nccn','f-esas','f-fs','f-pdi','f-notes']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.forEach(id =&gt; { const el = document.getElementById(id); if(el){el.value='';el.classList.remove('error');} });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.querySelectorAll('input[name="poa"]').forEach(r =&gt; r.checked = false);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.err-msg').forEach(e =&gt; e.textContent = '');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('uhid-dup-warning').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('submit-btn').disabled = false;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function resetPublicForm() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>clearForm();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('form-success').classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('form-fields').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── ADMIN TABS ──</span></p>
+<p class="p1"><span class="s1">function showAdminTab(tab) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>['dashboard','records','audit'].forEach(t =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('tab-'+t).classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>document.getElementById('nav-'+t).classList.remove('active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('tab-'+tab).classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('nav-'+tab).classList.add('active');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (tab === 'records') renderRecords(patients);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (tab === 'audit') <span class="Apple-converted-space">  </span>renderAudit();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── DASHBOARD ──</span></p>
+<p class="p1"><span class="s1">function refreshDashboard() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('stat-total').textContent = patients.length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const today = new Date().toDateString();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('stat-today').textContent =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>patients.filter(p =&gt; new Date(p.submitted).toDateString() === today).length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('records-count').textContent = patients.length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('stat-reviewed').textContent =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>patients.filter(p =&gt; p.status === 'reviewed').length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const akpsNums = patients.map(p =&gt; parseInt(p.akps)).filter(n =&gt; !isNaN(n));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('stat-akps').textContent =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>akpsNums.length ? Math.round(akpsNums.reduce((a,b)=&gt;a+b,0)/akpsNums.length) : '–';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>renderGenderChart();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>renderPoaChart();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>renderRecentList();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderBarChart(containerId, counts, colors) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const total = patients.length || 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>let html = '&lt;div style="display:flex;flex-direction:column;gap:9px"&gt;';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!patients.length) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>html += '&lt;p style="color:var(--text-muted);font-size:13px;text-align:center;padding:20px 0"&gt;No data yet&lt;/p&gt;';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>Object.entries(counts).forEach(([k,c]) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const pct = Math.round(c/total*100);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>html += `&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span&gt;${k}&lt;/span&gt;&lt;span style="color:var(--text-muted)"&gt;${c} (${pct}%)&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div style="background:var(--slate-light);border-radius:4px;height:9px;overflow:hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="background:${colors[k]||'#94a3b8'};width:${pct}%;height:100%;border-radius:4px;transition:width 0.4s"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>html += '&lt;/div&gt;';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById(containerId).innerHTML = html;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderGenderChart() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const counts = {};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>patients.forEach(p =&gt; { const g = p.gender||'Unknown'; counts[g]=(counts[g]||0)+1; });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>renderBarChart('gender-chart', counts, {Male:'#1e3a5f',Female:'#0d9488',Other:'#d97706','Prefer not to say':'#94a3b8',Unknown:'#94a3b8'});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderPoaChart() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const counts = {OP:0, IP:0, HV:0, Hospice:0};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>patients.forEach(p =&gt; { if(counts[p.poa]!==undefined) counts[p.poa]++; });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const display = {};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>Object.entries(counts).forEach(([k,v]) =&gt; { display[k+' – '+{OP:'Out-Patient',IP:'In-Patient',HV:'Home Visit',Hospice:'Hospice'}[k]] = v; });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>renderBarChart('poa-chart', display, {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>'OP – Out-Patient':<span class="Apple-converted-space">  </span>POA_COLORS.OP,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>'IP – In-Patient': <span class="Apple-converted-space">  </span>POA_COLORS.IP,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>'HV – Home Visit': <span class="Apple-converted-space">  </span>POA_COLORS.HV,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>'Hospice – Hospice': POA_COLORS.Hospice</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderRecentList() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const recent = patients.slice(0,5);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>let html = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!recent.length) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>html = '&lt;p style="color:var(--text-muted);font-size:13px;padding:18px;text-align:center"&gt;No entries yet&lt;/p&gt;';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>recent.forEach(p =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>html += `&lt;div style="display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--border);cursor:pointer" onclick="openRecord('${p.id}')"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="width:34px;height:34px;border-radius:50%;background:var(--navy-light);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0"&gt;${p.name.slice(0,2).toUpperCase()}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="flex:1;min-width:0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div style="font-weight:600;font-size:13px;color:var(--navy)"&gt;${p.name}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div style="font-size:11px;color:var(--text-muted)"&gt;${p.uhid} · ${p.diagnosis}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="poa-badge poa-${p.poa||'OP'}"&gt;${p.poa||'–'}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;span class="status-badge status-${p.status}"&gt;${p.status}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('recent-list').innerHTML = html;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── RECORDS TABLE ──</span></p>
+<p class="p1"><span class="s1">function renderRecords(list) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const tbody = document.getElementById('records-tbody');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const noRec = document.getElementById('no-records');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!list.length) { tbody.innerHTML=''; noRec.classList.remove('hidden'); return; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>noRec.classList.add('hidden');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>tbody.innerHTML = list.map(p =&gt; `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;tr&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td&gt;&lt;span class="uhid-badge"&gt;${p.id}&lt;/span&gt;&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td class="patient-name"&gt;${p.name}&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td&gt;&lt;span class="uhid-badge"&gt;${p.uhid}&lt;/span&gt;&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td&gt;${p.age}y / ${p.gender}&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td&gt;&lt;span class="poa-badge poa-${p.poa||''}"&gt;${p.poa||'–'}&lt;/span&gt;&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${p.diagnosis}"&gt;${p.diagnosis}&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td&gt;${p.stage||'–'}&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td&gt;${p.akps?p.akps.split('–')[0].trim():'–'}&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td style="white-space:nowrap;color:var(--text-muted);font-size:12px"&gt;${formatDate(p.submitted)}&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td&gt;&lt;span class="status-badge status-${p.status}"&gt;${p.status}&lt;/span&gt;&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;td&gt;&lt;button class="btn btn-secondary btn-sm" onclick="openRecord('${p.id}')"&gt;&lt;i class="ri-eye-line"&gt;&lt;/i&gt;View&lt;/button&gt;&lt;/td&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/tr&gt;`).join('');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function filterRecords() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const q <span class="Apple-converted-space">  </span>= document.getElementById('search-input').value.toLowerCase();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const g <span class="Apple-converted-space">  </span>= document.getElementById('filter-gender').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const s <span class="Apple-converted-space">  </span>= document.getElementById('filter-stage').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const poa = document.getElementById('filter-poa').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>renderRecords(patients.filter(p =&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>(!q <span class="Apple-converted-space">  </span>|| p.name.toLowerCase().includes(q) || p.uhid.toLowerCase().includes(q)) &amp;&amp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>(!g <span class="Apple-converted-space">  </span>|| p.gender === g) &amp;&amp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>(!s <span class="Apple-converted-space">  </span>|| p.stage === s) &amp;&amp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>(!poa || p.poa === poa)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>));</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── PATIENT DETAIL MODAL ──</span></p>
+<p class="p1"><span class="s1">function openRecord(id) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>currentRecord = patients.find(p =&gt; p.id === id);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!currentRecord) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>addAudit('view', id, currentUser?.username||'admin', 'Record viewed');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const p = currentRecord;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('modal-patient-name').textContent = p.name;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('modal-entry-id').textContent =</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>'Entry ID: ' + p.id + '<span class="Apple-converted-space">  </span>·<span class="Apple-converted-space">  </span>Submitted: ' + formatDate(p.submitted) + '<span class="Apple-converted-space">  </span>·<span class="Apple-converted-space">  </span>Status: ' + p.status;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('modal-body').innerHTML = `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="section-title"&gt;Patient Information&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="detail-grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('UHID', p.uhid)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Age / Gender', p.age+'y / '+p.gender)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Marital Status', p.marital)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Habitation', p.habitat)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Education', p.edu)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Employment', p.employ)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Monthly Income', p.income ? '₹'+parseInt(p.income).toLocaleString() : '–')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Earning Person', p.earner)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Phone', p.phone)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Address', p.address, true)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="section-title"&gt;Place of Administration&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="detail-grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Care Setting', p.poa ? '&lt;span class="poa-badge poa-'+p.poa+'"&gt;'+p.poa+'&lt;/span&gt;&amp;nbsp;&amp;nbsp;'+POA_LABELS[p.poa] : '–', true)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="section-title"&gt;Clinical Details&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="detail-grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Diagnosis', p.diagnosis)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Stage of Disease', p.stage)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Duration', p.duration)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Primary Caregiver', p.caregiver)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('Decision Maker', p.decision)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="section-title"&gt;Clinical Scoring&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="detail-grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('AKPS', p.akps)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('NCCN Distress', p.nccn!==''&amp;&amp;p.nccn!==undefined ? p.nccn+' / 10' : '–')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('ESAS', p.esas)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('FS Score', p.fs!==''&amp;&amp;p.fs!==undefined ? p.fs+' / 100' : '–')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>${dI('PDI Scoring', p.pdi)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>${p.notes ? `&lt;div class="section-title"&gt;Clinical Notes&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div style="background:var(--slate-lighter);border:1px solid var(--border);border-radius:var(--radius);padding:14px;font-size:13px;line-height:1.7;color:var(--text)"&gt;${p.notes}&lt;/div&gt;` : ''}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('patient-modal').classList.remove('hidden');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function dI(label, value, full) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return `&lt;div class="detail-item${full?' full':''}"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="dl"&gt;${label}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="dv"&gt;${value||'–'}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function closeModal() { document.getElementById('patient-modal').classList.add('hidden'); currentRecord=null; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function markReviewed() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!currentRecord) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>currentRecord.status = 'reviewed';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// SAVE UPDATE TO LOCALSTORAGE</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>localStorage.setItem('pdi_patients', JSON.stringify(patients));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>addAudit('edit', currentRecord.id, currentUser?.username, 'Status marked as reviewed');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>closeModal(); refreshDashboard(); renderRecords(patients);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function deleteRecord() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!currentRecord) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!confirm('Delete record ' + currentRecord.id + ' for ' + currentRecord.name + '?\n\nThis action cannot be undone.')) return;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>addAudit('edit', currentRecord.id, currentUser?.username, 'Record permanently deleted');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>patients = patients.filter(p =&gt; p.id !== currentRecord.id);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">  </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// SAVE DELETION TO LOCALSTORAGE</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>localStorage.setItem('pdi_patients', JSON.stringify(patients));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>closeModal(); refreshDashboard(); renderRecords(patients);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── PRINT ──</span></p>
+<p class="p1"><span class="s1">function printPatient() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!currentRecord) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const p = currentRecord;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const w = window.open('', '_blank');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>w.document.write(`&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;PDI Proforma — ${p.name}&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body{font-family:Arial,sans-serif;font-size:12pt;padding:28px;color:#1e293b;max-width:800px;margin:0 auto}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>h1{color:#1e3a5f;border-bottom:2px solid #0d9488;padding-bottom:10px;margin-bottom:6px;font-size:18pt}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.meta{font-size:10pt;color:#64748b;margin-bottom:18px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.item .l{font-size:9pt;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.5px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.item .v{font-size:11pt;margin-top:3px;font-weight:500}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.section{font-size:9pt;font-weight:700;color:#0d9488;text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px;border-bottom:1px solid #e2e8f0;padding-bottom:4px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.poa-tag{display:inline-block;padding:3px 10px;border-radius:4px;font-weight:700;font-size:11pt}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.footer{margin-top:36px;border-top:1px solid #e2e8f0;padding-top:12px;font-size:9pt;color:#94a3b8;display:flex;justify-content:space-between}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media print{body{padding:0}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;&lt;/head&gt;&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;h1&gt;PDI Proforma — Patient Record&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="meta"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;b&gt;Entry ID:&lt;/b&gt; ${p.id} &amp;nbsp;|&amp;nbsp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;b&gt;Submitted:&lt;/b&gt; ${formatDate(p.submitted)} &amp;nbsp;|&amp;nbsp;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;b&gt;Status:&lt;/b&gt; ${p.status.toUpperCase()}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="section"&gt;Patient Information&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Full Name&lt;/div&gt;&lt;div class="v"&gt;${p.name}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;UHID&lt;/div&gt;&lt;div class="v"&gt;${p.uhid}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Age / Gender&lt;/div&gt;&lt;div class="v"&gt;${p.age}y / ${p.gender}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Phone&lt;/div&gt;&lt;div class="v"&gt;${p.phone}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Marital Status&lt;/div&gt;&lt;div class="v"&gt;${p.marital||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Habitation&lt;/div&gt;&lt;div class="v"&gt;${p.habitat||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Education&lt;/div&gt;&lt;div class="v"&gt;${p.edu||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Employment&lt;/div&gt;&lt;div class="v"&gt;${p.employ||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Monthly Income&lt;/div&gt;&lt;div class="v"&gt;${p.income?'₹'+parseInt(p.income).toLocaleString():'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Earning Person&lt;/div&gt;&lt;div class="v"&gt;${p.earner||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item" style="grid-column:1/-1"&gt;&lt;div class="l"&gt;Address&lt;/div&gt;&lt;div class="v"&gt;${p.address||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="section"&gt;Place of Administration&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Care Setting&lt;/div&gt;&lt;div class="v"&gt;${POA_LABELS[p.poa]||p.poa||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="section"&gt;Clinical Details&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Diagnosis&lt;/div&gt;&lt;div class="v"&gt;${p.diagnosis}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Stage&lt;/div&gt;&lt;div class="v"&gt;${p.stage||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Duration&lt;/div&gt;&lt;div class="v"&gt;${p.duration||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Primary Caregiver&lt;/div&gt;&lt;div class="v"&gt;${p.caregiver||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Decision Maker&lt;/div&gt;&lt;div class="v"&gt;${p.decision||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="section"&gt;Clinical Scoring&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;AKPS&lt;/div&gt;&lt;div class="v"&gt;${p.akps||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;NCCN Distress&lt;/div&gt;&lt;div class="v"&gt;${p.nccn!==''&amp;&amp;p.nccn!==undefined?p.nccn+' / 10':'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;ESAS&lt;/div&gt;&lt;div class="v"&gt;${p.esas||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;Functional Scale (FS)&lt;/div&gt;&lt;div class="v"&gt;${p.fs!==''&amp;&amp;p.fs!==undefined?p.fs+' / 100':'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="item"&gt;&lt;div class="l"&gt;PDI Scoring&lt;/div&gt;&lt;div class="v"&gt;${p.pdi||'–'}&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>${p.notes?`&lt;div class="section"&gt;Clinical Notes&lt;/div&gt;&lt;p style="font-size:11pt;line-height:1.7;margin-top:6px"&gt;${p.notes}&lt;/p&gt;`:''}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="footer"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;span&gt;PDI Proforma System — Palliative Care Patient Registry&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;span&gt;Printed: ${new Date().toLocaleString('en-IN')}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/body&gt;&lt;/html&gt;`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>w.document.close();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>setTimeout(() =&gt; w.print(), 500);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── EXPORT CSV ──</span></p>
+<p class="p1"><span class="s1">function exportCSV() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const headers = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>'Entry ID','Name','UHID','Age','Gender','Phone','Address','Habitat','Marital Status',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>'Education','Employment','Monthly Income','Earning Person','Place of Administration',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>'Diagnosis','Stage','Duration','Primary Caregiver','Decision Maker',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>'AKPS','NCCN','ESAS','FS','PDI Scoring','Clinical Notes','Submitted','Status'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const rows = patients.map(p =&gt; [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>p.id,p.name,p.uhid,p.age,p.gender,p.phone,p.address,p.habitat,p.marital,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>p.edu,p.employ,p.income,p.earner,POA_LABELS[p.poa]||p.poa,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>p.diagnosis,p.stage,p.duration,p.caregiver,p.decision,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>p.akps,p.nccn,p.esas,p.fs,p.pdi,p.notes,formatDate(p.submitted),p.status</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>].map(v =&gt; '"'+(v||'').toString().replace(/"/g,'""')+'"'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const csv = [headers.join(','), ...rows.map(r=&gt;r.join(','))].join('\n');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const a = document.createElement('a');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>a.href = URL.createObjectURL(blob);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>a.download = 'pdi_proforma_' + new Date().toISOString().slice(0,10) + '.csv';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>a.click();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>addAudit('edit','ALL',currentUser?.username,'Data exported to CSV ('+patients.length+' records)');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── AUDIT LOG ──</span></p>
+<p class="p1"><span class="s1">function addAudit(action, record, user, note) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>auditLog.unshift({ action, record, user: user||'system', time: new Date().toISOString(), note });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>// SAVE AUDIT TO LOCALSTORAGE</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>localStorage.setItem('pdi_auditlog', JSON.stringify(auditLog));</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">function renderAudit() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const icons = { create:'ri-file-add-line', edit:'ri-edit-line', view:'ri-eye-line' };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const labels = { create:'Entry created', edit:'Record modified', view:'Record viewed' };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>document.getElementById('audit-log-body').innerHTML = auditLog.length</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>? auditLog.map(a =&gt; `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="audit-item"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="audit-icon ${a.action}"&gt;&lt;i class="${icons[a.action]||'ri-history-line'}"&gt;&lt;/i&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div style="flex:1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div style="font-weight:600"&gt;${labels[a.action]||a.action} &lt;span style="color:var(--text-muted);font-weight:400"&gt;· ${a.record}&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="audit-time"&gt;${a.note} &amp;nbsp;·&amp;nbsp; by &lt;b&gt;${a.user}&lt;/b&gt; &amp;nbsp;·&amp;nbsp; ${formatDate(a.time)}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;`).join('')</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>: '&lt;p style="color:var(--text-muted);text-align:center;padding:28px"&gt;No audit entries yet&lt;/p&gt;';</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── HELPERS ──</span></p>
+<p class="p1"><span class="s1">function formatDate(iso) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (!iso) return '–';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return new Date(iso).toLocaleString('en-IN', {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── KEYBOARD SHORTCUTS ──</span></p>
+<p class="p1"><span class="s1">document.addEventListener('keydown', e =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (e.key === 'Escape') { closeModal(); closeChangePass(); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (e.key === 'Enter' &amp;&amp; document.getElementById('login-screen').classList.contains('active')) doLogin();</span></p>
+<p class="p1"><span class="s1">});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">// ── INIT WITH LOCALSTORAGE ──</span></p>
+<p class="p1"><span class="s1">patients = JSON.parse(localStorage.getItem('pdi_patients')) || [];</span></p>
+<p class="p1"><span class="s1">auditLog = JSON.parse(localStorage.getItem('pdi_auditlog')) || [];</span></p>
+<p class="p1"><span class="s1">let savedCreds = localStorage.getItem('pdi_creds');</span></p>
+<p class="p1"><span class="s1">if (savedCreds) { CREDENTIALS = JSON.parse(savedCreds); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">showScreen('login-screen');</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
